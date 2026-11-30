@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: yaml-web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: yaml-web
+  template:
+    metadata:
+      labels:
+        app: yaml-web
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:alpine
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: yaml-web
+spec:
+  type: NodePort
+  selector:
+    app: yaml-web
+  ports:
+  - port: 80
+    targetPort: 80
+    nodePort: 30080
